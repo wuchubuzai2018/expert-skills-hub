@@ -9,7 +9,7 @@ description: >
   3) 拿到会议转写、用户访谈、聊天记录等原始材料 —— 蒸馏成 PRD / ADR / 技术方案；
   4) 新建、修改、废弃 docs/ 下的任何业务文档 —— 确认归属层级、编号唯一性与 index.md 索引同步；
   5) 用户提到"项目文档体系 / 知识库 / 文档目录 / 归档 / 沉淀经验 / 项目记忆"等规划与维护诉求时。
-version: 1.2.0
+version: 1.3.0
 ---
 
 # Project Knowledge Hierarchy
@@ -54,6 +54,7 @@ version: 1.2.0
 | 增量维护指引（四步法、归档决策树、必做清单） | [`references/incremental-maintenance.md`](./references/incremental-maintenance.md) | 归档已有文档、新增文档走归档决策时 |
 | 维护规范（命名、格式、元数据、索引、层级、版本） | [`references/maintenance-rules.md`](./references/maintenance-rules.md) | 检查违规、回答维护相关问题、做 AI 自检时 |
 | Google OKF（Open Knowledge Format）介绍与对齐指引 | [`references/okf-intro.md`](./references/okf-intro.md) | 用户询问"OKF 是什么"或"是否兼容 OKF"、要求启用 OKF 字段时 |
+| 工作空间 AGENTS.md 注入片段（知识沉淀自检提示词） | [`templates/agents-snippet.md`](./templates/agents-snippet.md) | 执行 Step 6 初始化或补写 `AGENTS.md` 时 |
 
 ## 执行步骤Workflow
 
@@ -201,6 +202,15 @@ mkdir -p docs/04-原始层/{01-会议记录,02-用户访谈,03-网页资料,04-�
 2. 替换占位符（`[层级编码]`、`[层级名称]`、`YYYY-MM-DD`、`[作者/作者组]`）
 3. 按该层级实际子目录填写「目录说明」表格
 4. 按该层特点撰写「归档指引」（通常 1-3 条）
+
+### Step 6: 初始化工作空间 AGENTS.md 的沉淀提示词
+
+目录结构与 `index.md` 全部创建完成后，把「最终答复前：知识沉淀自检」提示词片段写入**用户工作空间根目录**的 `AGENTS.md`（与 `docs/` 同级的项目根目录）：
+
+1. 片段模板见 [`templates/agents-snippet.md`](./templates/agents-snippet.md)，复制其中「片段」代码块内容
+2. `AGENTS.md` 不存在：创建文件并写入片段
+3. `AGENTS.md` 已存在：仅当未包含标题 `## 最终答复前：知识沉淀自检` 时追加到文件末尾；已包含则跳过
+4. 保留文件原有内容，不覆盖、不重排（幂等，重复执行不重复追加）
 
 ## 各目录内容说明
 
